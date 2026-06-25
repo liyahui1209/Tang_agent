@@ -1,0 +1,287 @@
+/* =====================================================================
+ * 糖策 Agent · 全局设计系统
+ * 风格:医疗政务 · 清爽专业
+ * ===================================================================== */
+
+:root {
+  /* 品牌主色 — 冷静可信的青蓝 */
+  --brand: #0e7c86;
+  --brand-strong: #096068;
+  --brand-soft: #e6f4f5;
+  --brand-tint: #f1f9fa;
+
+  /* 语义色 */
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+
+  /* 中性色(slate 系) */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #fafbfc;
+  --border: #e7ebf0;
+  --border-soft: #eef2f6;
+  --text: #1f2a37;
+  --text-2: #4b5563;
+  --text-3: #6b7280;
+  --text-muted: #9ca3af;
+
+  /* 圆角 */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+
+  /* 阴影 */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.1);
+
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', 'Hiragino Sans GB', Roboto, 'Helvetica Neue', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC',
+    'Microsoft YaHei', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'tnum' 1, 'cv01' 1;
+}
+
+#root { min-height: 100vh; }
+
+/* ---------- 精致滚动条 ---------- */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: #cdd5de;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: #a9b3bf; background-clip: content-box; }
+
+/* =====================================================================
+ * 页面壳 / 通用组件
+ * ===================================================================== */
+
+.page { padding: 4px 0 24px; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.page-header .ph-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  flex-shrink: 0;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+.page-header .ph-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* 统一卡片柔化 */
+.app-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.app-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* 统计卡里的 soft 描述 */
+.stat-card { border-radius: var(--r-lg) !important; border: 1px solid var(--border); }
+.stat-card .ant-statistic-title { color: var(--text-3); font-size: 12.5px; }
+.stat-card .ant-statistic-content { color: var(--text); }
+
+/* =====================================================================
+ * 统一 Markdown 内容样式(.md-body)
+ *  - 对话气泡、报告文档均复用
+ * ===================================================================== */
+
+.md-body { font-size: 14px; line-height: 1.72; color: var(--text); word-break: break-word; }
+.md-body > *:first-child { margin-top: 0; }
+.md-body > *:last-child { margin-bottom: 0; }
+
+.md-body h1, .md-body h2, .md-body h3, .md-body h4 {
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+.md-body h1 { font-size: 19px; margin: 20px 0 12px; }
+.md-body h2 { font-size: 16.5px; margin: 18px 0 10px; }
+.md-body h3 { font-size: 14.5px; margin: 14px 0 8px; color: var(--text); }
+.md-body h4 { font-size: 13.5px; margin: 12px 0 6px; color: var(--text-2); }
+
+.md-body p { margin: 8px 0; }
+.md-body strong { color: var(--text); font-weight: 600; }
+.md-body em { color: var(--text-2); }
+
+.md-body ul, .md-body ol { padding-left: 20px; margin: 8px 0; }
+.md-body li { margin: 4px 0; }
+.md-body li::marker { color: var(--brand); }
+
+.md-body a { color: var(--brand-strong); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+.md-body a:hover { border-bottom-color: var(--brand); }
+
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* 行内代码 */
+.md-body code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  color: #be185d;
+}
+
+/* 代码块 */
+.md-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.md-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* 引用块 — 作为柔和提示条 */
+.md-body blockquote {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--brand);
+  background: var(--brand-tint);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+.md-body blockquote p { margin: 4px 0; }
+
+/* 表格 — 统一精致样式 */
+.md-body .table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--surface);
+}
+.md-body thead th {
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.md-body tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text);
+}
+.md-body tbody tr:last-child td { border-bottom: none; }
+.md-body tbody tr:hover td { background: var(--brand-tint); }
+
+/* =====================================================================
+ * 报告文档样式 — 在 .md-body 基础上增强文档质感
+ * ===================================================================== */
+
+.report-doc {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #1f2937;
+  padding: 8px 4px 0;
+}
+.report-doc h1 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin: 8px 0 6px;
+  letter-spacing: 1px;
+  color: #0f172a;
+}
+.report-doc h1 + p { text-align: center; color: var(--text-3); font-size: 13.5px; margin-bottom: 4px; }
+.report-doc h2 {
+  font-size: 18px;
+  margin: 30px 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--brand);
+  color: var(--brand-strong);
+}
+.report-doc h3 { font-size: 15.5px; margin: 18px 0 8px; }
+.report-doc blockquote {
+  background: var(--surface-2);
+  border-left-color: var(--brand);
+  padding: 10px 16px;
+}
+.report-doc table { font-size: 13.5px; }
+.report-doc thead th { background: var(--brand-tint); color: var(--brand-strong); }
+.report-doc tbody td { padding: 10px 14px; }
+
+/* 报告打印 */
+@media print {
+  .no-print { display: none !important; }
+  .report-doc { font-size: 12pt; }
+  .report-doc h1 { font-size: 22pt; }
+  .report-doc h2 { page-break-after: avoid; }
+  .report-doc table { page-break-inside: avoid; }
+  body { background: #fff; }
+}

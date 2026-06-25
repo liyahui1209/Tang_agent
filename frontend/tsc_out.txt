@@ -1,0 +1,2 @@
+﻿src/pages/AgentChatPage.tsx(7,1): error TS6133: 'askAgent' is declared but its value is never read.
+src/pages/OrgProfilePage.tsx(43,20): error TS2339: Property 'indicators' does not exist on type 'OrgResult'.
