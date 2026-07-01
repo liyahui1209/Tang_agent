@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糖策Agent - 糖尿病门特考核智能体</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .section {
+            padding: 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-2px);
+        }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        .feature-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tech-tag {
+            background: #e8f0fe;
+            color: #1976d2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .flow-diagram {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .flow-step:last-child {
+            margin-bottom: 0;
+        }
+        .flow-circle {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .flow-content {
+            flex: 1;
+        }
+        .flow-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .flow-desc {
+            font-size: 13px;
+            color: #666;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 25px 30px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        .qrcode-section {
+            text-align: center;
+            padding: 30px;
+        }
+        .qrcode-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .qrcode-img {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 15px;
+            border: 4px solid #f0f0f0;
+            border-radius: 12px;
+            background: white;
+        }
+        .qrcode-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        @media (max-width: 600px) {
+            .feature-grid, .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍬 糖策Agent</h1>
+            <p>糖尿病门特按人头总额付费考核与结算智能体</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">项目概述</h2>
+            <p style="color: #666; line-height: 1.8; font-size: 15px;">
+                将天津市糖尿病门特按人头总额付费的年度考核结算流程，从传统 Excel 人工核查转化为标准化、可计算、可解释的智能体工作流。
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">核心功能</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">数据上传</div>
+                    <div class="feature-desc">Excel/CSV 拖拽上传，自动识别列名映射</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">质控校验</div>
+                    <div class="feature-desc">5类校验规则，逐行扫描数据质量</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧮</div>
+                    <div class="feature-title">指标计算</div>
+                    <div class="feature-desc">9项指标 Pandas 确定性计算，可追溯</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">Agent 问答</div>
+                    <div class="feature-desc">意图路由 + LLM 润色 + 模板降级</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-title">驾驶舱</div>
+                    <div class="feature-desc">可视化汇总统计，风险预警</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <div class="feature-title">报告生成</div>
+                    <div class="feature-desc">自动生成考核评价报告</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">实测数据</h2>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value">547</div>
+                    <div class="stat-label">参评机构</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">11K</div>
+                    <div class="stat-label">入库记录</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">77.10</div>
+                    <div class="stat-label">平均得分</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">9</div>
+                    <div class="stat-label">考核指标</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">技术栈</h2>
+            <div class="tech-list">
+                <span class="tech-tag">React 19</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">SQLAlchemy</span>
+                <span class="tech-tag">ECharts</span>
+                <span class="tech-tag">DeepSeek</span>
+                <span class="tech-tag">Qwen</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">工作流程</h2>
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="flow-circle">1</div>
+                    <div class="flow-content">
+                        <div class="flow-title">数据上传</div>
+                        <div class="flow-desc">Excel/CSV 导入，自动映射列名，清洗入库</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-circle">2</div>
+                    <div class="flow-content">
+                        <div class="flow-title">质控校验</div>
+                        <div class="flow-desc">逐行扫描，识别异常数据，生成质控报告</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-circle">3</div>
+                    <div class="flow-content">
+                        <div class="flow-title">指标计算</div>
+                        <div class="flow-desc">9项指标计算，分位档评分，差值占比扣减</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-circle">4</div>
+                    <div class="flow-content">
+                        <div class="flow-title">结果分析</div>
+                        <div class="flow-desc">驾驶舱可视化，机构画像，Agent 智能解读</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qrcode-section">
+            <div class="qrcode-title">扫码访问</div>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://liyahui1209.github.io/Tang_agent/index.html" 
+                 alt="访问二维码" 
+                 class="qrcode-img">
+            <div class="qrcode-desc">https://liyahui1209.github.io/Tang_agent/index.html</div>
+        </div>
+
+        <div class="footer">
+            <p>糖策Agent · 模法学院 S4 医保智能体开发专场</p>
+        </div>
+    </div>
+</body>
+</html>
