@@ -72,9 +72,9 @@ export default function App() {
         <BrowserRouter>
           <SessionProvider>
             <Routes>
-              <Route path="/showcase" element={<ProjectShowcasePage />} />
+              <Route path="/" element={<ProjectShowcasePage />} />
               <Route element={<AppLayout />}>
-                <Route path="/" element={<DashboardPage />} />
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/upload" element={<DataUploadPage />} />
                 <Route path="/indicators" element={<IndicatorPage />} />
                 <Route path="/orgs/:id" element={<OrgProfilePage />} />

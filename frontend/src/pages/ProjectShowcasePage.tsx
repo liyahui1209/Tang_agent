@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, Row, Col, Button, Tag, Statistic, Divider, Avatar, Input, message } from 'antd';
 import {
   TrophyOutlined, HeartOutlined, MessageOutlined, ShareAltOutlined,
@@ -7,7 +8,6 @@ import {
   ArrowRightOutlined, StarOutlined, LikeOutlined,
 } from '@ant-design/icons';
 import ReactECharts from 'echarts-for-react';
-import QRCode from 'qrcode';
 
 interface Comment {
   id: number;
@@ -68,38 +68,26 @@ const stats = [
   { label: '风险识别', value: 18, suffix: '家高危', icon: <HeartOutlined /> },
 ];
 
+const workflowSteps = [
+  { icon: <DatabaseOutlined />, title: '数据上传', desc: 'Excel/CSV 导入' },
+  { icon: <CheckCircleOutlined />, title: '质控校验', desc: '5 类规则扫描' },
+  { icon: <BarChartOutlined />, title: '指标测算', desc: '9 项指标评分' },
+  { icon: <RobotOutlined />, title: 'Agent 对话', desc: '智能解读分析' },
+  { icon: <FileTextOutlined />, title: '报告生成', desc: 'Markdown 导出' },
+];
+
 export default function ProjectShowcasePage() {
   const [likes, setLikes] = useState(128);
   const [comments, setComments] = useState<Comment[]>([]);
   const [newComment, setNewComment] = useState('');
   const [votes, setVotes] = useState({ excel: 45, csv: 28, api: 15 });
   const [isLiked, setIsLiked] = useState(false);
-  const [qrCodeData, setQrCodeData] = useState<string>('');
-  const showcaseUrl = window.location.origin + '/showcase';
+  const navigate = useNavigate();
 
   useEffect(() => {
     const saved = localStorage.getItem('tangce_showcase_comments');
     if (saved) setComments(JSON.parse(saved));
   }, []);
-
-  useEffect(() => {
-    const generateQRCode = async () => {
-      try {
-        const dataUrl = await QRCode.toDataURL(showcaseUrl, {
-          width: 160,
-          margin: 2,
-          color: {
-            dark: '#0e7c86',
-            light: '#ffffff',
-          },
-        });
-        setQrCodeData(dataUrl);
-      } catch (err) {
-        console.error('QR code generation failed:', err);
-      }
-    };
-    generateQRCode();
-  }, [showcaseUrl]);
 
   useEffect(() => {
     localStorage.setItem('tangce_showcase_comments', JSON.stringify(comments));
@@ -182,7 +170,7 @@ export default function ProjectShowcasePage() {
           <h2 className="hero-subtitle">糖尿病门特按人头总额付费考核与结算智能体</h2>
           <p className="hero-desc">将天津市糖尿病门特按人头总额付费的年度考核结算流程，从传统 Excel 人工核查转化为标准化、可计算、可解释的智能体工作流。</p>
           <div className="hero-actions">
-            <Button type="primary" size="large" icon={<ArrowRightOutlined />}>
+            <Button type="primary" size="large" icon={<ArrowRightOutlined />} onClick={() => navigate('/dashboard')}>
               立即体验
             </Button>
             <Button size="large" icon={<ShareAltOutlined />}>
@@ -202,18 +190,22 @@ export default function ProjectShowcasePage() {
           </div>
         </div>
         <div className="hero-visual">
-          <div className="qr-card">
-            <div className="qr-code">
-              {qrCodeData ? (
-                <img src={qrCodeData} alt="扫码体验糖策 Agent" style={{ width: '160px', height: '160px' }} />
-              ) : (
-                <div style={{ width: '160px', height: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f3f4f6', borderRadius: '8px' }}>
-                  <span style={{ color: '#9ca3af', fontSize: '12px' }}>生成中...</span>
+          <div className="workflow-card">
+            <div className="workflow-title">智能体工作流</div>
+            <div className="workflow-steps">
+              {workflowSteps.map((step, idx) => (
+                <div key={idx} className="workflow-step">
+                  <div className="workflow-step-icon">{step.icon}</div>
+                  <div className="workflow-step-info">
+                    <div className="workflow-step-title">{step.title}</div>
+                    <div className="workflow-step-desc">{step.desc}</div>
+                  </div>
+                  {idx < workflowSteps.length - 1 && (
+                    <div className="workflow-arrow"><ArrowRightOutlined /></div>
+                  )}
                 </div>
-              )}
+              ))}
             </div>
-            <div className="qr-label">扫码体验糖策 Agent</div>
-            <div className="qr-url">{showcaseUrl}</div>
           </div>
         </div>
       </div>
@@ -508,30 +500,73 @@ export default function ProjectShowcasePage() {
           flex-shrink: 0;
         }
         
-        .qr-card {
+        .workflow-card {
           background: white;
           border-radius: 16px;
-          padding: 24px;
-          text-align: center;
+          padding: 28px;
           box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+          min-width: 320px;
         }
-        
-        .qr-code {
-          margin-bottom: 16px;
+
+        .workflow-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: #1f2a37;
+          margin-bottom: 20px;
+          text-align: center;
+        }
+
+        .workflow-steps {
           display: flex;
-          justify-content: center;
+          flex-direction: column;
+          gap: 14px;
         }
-        
-        .qr-label {
+
+        .workflow-step {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          position: relative;
+        }
+
+        .workflow-step-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          background: #e6f4f5;
+          color: #0e7c86;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          flex-shrink: 0;
+        }
+
+        .workflow-step-info {
+          flex: 1;
+        }
+
+        .workflow-step-title {
           font-size: 14px;
           font-weight: 600;
           color: #1f2a37;
-          margin-bottom: 6px;
+          line-height: 1.3;
         }
-        
-        .qr-url {
-          font-size: 11px;
+
+        .workflow-step-desc {
+          font-size: 12px;
           color: #6b7280;
+          line-height: 1.4;
+        }
+
+        .workflow-arrow {
+          position: absolute;
+          right: -6px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #0e7c86;
+          font-size: 12px;
+          opacity: 0.5;
         }
         
         .section {

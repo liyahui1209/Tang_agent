@@ -24,13 +24,40 @@ const QUICK_QUESTIONS = [
   '为什么 HOSP_0194 得分低',
 ];
 
+const STORAGE_KEY = 'tangce_agent_chat_history';
+
+const DEFAULT_MESSAGES: Message[] = [{
+  role: 'agent',
+  content:
+    '你好,我是「糖策 Agent」。\n\n我可以帮你:\n- 查询机构得分和排名\n- 分析机构扣分原因\n- 识别风险机构\n- 生成考核报告\n\n试试左侧的快捷提问,或直接在下方输入问题。',
+}];
+
+function loadMessages(): Message[] {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored) as Message[];
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch {
+    // ignore parse errors
+  }
+  return DEFAULT_MESSAGES;
+}
+
+function saveMessages(messages: Message[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export default function AgentChatPage() {
   const { sessionId } = useSession();
-  const [messages, setMessages] = useState<Message[]>([{
-    role: 'agent',
-    content:
-      '你好,我是「糖策 Agent」。\n\n我可以帮你:\n- 查询机构得分和排名\n- 分析机构扣分原因\n- 识别风险机构\n- 生成考核报告\n\n试试左侧的快捷提问,或直接在下方输入问题。',
-  }]);
+  const [messages, setMessages] = useState<Message[]>(loadMessages);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [llmStatus, setLlmStatus] = useState<{ deepseek: boolean; qwen: boolean } | null>(null);
@@ -39,6 +66,10 @@ export default function AgentChatPage() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages]);
+
+  useEffect(() => {
+    saveMessages(messages);
   }, [messages]);
 
   useEffect(() => {
