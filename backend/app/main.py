@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import config
 from app.database import init_db
-from app.routers import upload, qc, indicators, dashboard, orgs, reports, agent
+from app.routers import upload, qc, indicators, dashboard, orgs, reports, agent, preprocessing
 
 app = FastAPI(
     title="糖策 Agent API",
@@ -32,6 +32,7 @@ app.include_router(dashboard.router)
 app.include_router(orgs.router)
 app.include_router(reports.router)
 app.include_router(agent.router)
+app.include_router(preprocessing.router)
 
 
 @app.get("/api/health")

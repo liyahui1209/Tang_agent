@@ -10,6 +10,7 @@ import OrgProfilePage from './pages/OrgProfilePage';
 import AgentChatPage from './pages/AgentChatPage';
 import ReportPage from './pages/ReportPage';
 import ProjectShowcasePage from './pages/ProjectShowcasePage';
+import PreprocessingPage from './pages/PreprocessingPage';
 import { SessionProvider } from './hooks/useSession';
 
 const queryClient = new QueryClient();
@@ -75,6 +76,7 @@ export default function App() {
               <Route path="/" element={<ProjectShowcasePage />} />
               <Route element={<AppLayout />}>
                 <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/preprocessing" element={<PreprocessingPage />} />
                 <Route path="/upload" element={<DataUploadPage />} />
                 <Route path="/indicators" element={<IndicatorPage />} />
                 <Route path="/orgs/:id" element={<OrgProfilePage />} />

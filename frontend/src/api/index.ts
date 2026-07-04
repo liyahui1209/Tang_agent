@@ -115,3 +115,26 @@ export async function askAgentStream(
 /** 检查 LLM 是否配置(用于显示降级提示) */
 export const fetchAgentStatus = () =>
   api.get('/agent/status').then(r => r.data) as Promise<{ llm_configured: boolean; providers: { deepseek: boolean; qwen: boolean } }>;
+
+// ===== 数据预处理 =====
+
+export const fetchPreprocessingSchema = () =>
+  api.get('/preprocessing/schema').then(r => r.data as import('../types').SchemaData);
+
+export const refreshPreprocessingSchema = () =>
+  api.post('/preprocessing/schema/refresh').then(r => r.data as import('../types').SchemaData);
+
+export const fetchPreprocessingTableDetail = (tableKey: string) =>
+  api.get(`/preprocessing/tables/${encodeURIComponent(tableKey)}`).then(r => r.data as import('../types').ProcessedTable);
+
+export const runExtraction = (outputMode: 'file' | 'session', sessionName?: string) =>
+  api.post('/preprocessing/extract', { output_mode: outputMode, session_name: sessionName }).then(r => r.data as import('../types').ExtractionJob);
+
+export const fetchExtractions = () =>
+  api.get('/preprocessing/extractions').then(r => r.data as import('../types').ExtractionJob[]);
+
+export const fetchExtraction = (jobId: number) =>
+  api.get(`/preprocessing/extractions/${jobId}`).then(r => r.data as import('../types').ExtractionJob);
+
+export const downloadExtraction = (jobId: number) =>
+  api.get(`/preprocessing/extractions/${jobId}/download`, { responseType: 'blob' });

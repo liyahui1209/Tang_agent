@@ -93,3 +93,38 @@ async def stream_chat_with_fallback(
 
 def is_llm_configured() -> bool:
     return _provider_available("deepseek") or _provider_available("qwen")
+
+
+def chat_completion_sync(messages: list[dict], prefer: str = "deepseek", timeout: float | None = None) -> str:
+    """同步非流式调用 LLM，依次尝试 prefer -> qwen，失败返回空字符串。"""
+    cfg_order = [prefer, "qwen"] if prefer == "deepseek" else ["qwen", "deepseek"]
+    to = timeout or LLM_TIMEOUT
+    for provider in cfg_order:
+        cfg = {
+            "deepseek": (DEEPSEEK_BASE_URL, DEEPSEEK_API_KEY, DEEPSEEK_MODEL),
+            "qwen": (QWEN_BASE_URL, QWEN_API_KEY, QWEN_MODEL),
+        }[provider]
+        base_url, api_key, model = cfg
+        if not api_key:
+            continue
+        url = f"{base_url}/chat/completions"
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "model": model,
+            "messages": messages,
+            "stream": False,
+            "temperature": 0.3,
+        }
+        try:
+            with httpx.Client(timeout=to) as client:
+                resp = client.post(url, headers=headers, json=payload)
+                resp.raise_for_status()
+                obj = resp.json()
+                content = obj["choices"][0].get("message", {}).get("content", "")
+                return content.strip()
+        except Exception:
+            continue
+    return ""

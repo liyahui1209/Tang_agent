@@ -98,3 +98,49 @@ export function useLoadSample() {
     },
   });
 }
+
+// ===== 数据预处理 =====
+
+export function usePreprocessingSchema() {
+  return useQuery({
+    queryKey: ['preprocessing', 'schema'],
+    queryFn: () => api.fetchPreprocessingSchema(),
+  });
+}
+
+export function useRefreshPreprocessingSchema() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.refreshPreprocessingSchema(),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ['preprocessing', 'schema'] });
+    },
+  });
+}
+
+export function usePreprocessingTableDetail(tableKey: string) {
+  return useQuery({
+    queryKey: ['preprocessing', 'table', tableKey],
+    queryFn: () => api.fetchPreprocessingTableDetail(tableKey),
+    enabled: !!tableKey,
+  });
+}
+
+export function useRunExtraction() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (params: { outputMode: 'file' | 'session'; sessionName?: string }) =>
+      api.runExtraction(params.outputMode, params.sessionName),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ['preprocessing', 'extractions'] });
+      client.invalidateQueries({ queryKey: ['sessions'] });
+    },
+  });
+}
+
+export function useExtractions() {
+  return useQuery({
+    queryKey: ['preprocessing', 'extractions'],
+    queryFn: () => api.fetchExtractions(),
+  });
+}

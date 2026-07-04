@@ -116,3 +116,53 @@ export interface AgentResponse {
   supporting_data: Record<string, unknown>;
   related_orgs: string[];
 }
+
+// ===== 数据预处理 =====
+
+export interface ProcessedColumn {
+  name: string;
+  canonical_name: string;
+  dtype: 'string' | 'number' | 'date';
+  sample_values: (string | number | boolean | null)[];
+  business_desc?: string;
+}
+
+export interface ProcessedTable {
+  table_key: string;
+  file_name: string;
+  sheet_name: string;
+  row_count: number;
+  columns: ProcessedColumn[];
+  sample_records: Record<string, string | number | boolean | null>[];
+  business_desc?: string;
+  updated_at?: string;
+}
+
+export interface TableRelationship {
+  source: string;
+  target: string;
+  join_fields: string[];
+  relationship_type: '1:1' | '1:N' | 'N:M' | 'N:1';
+  confidence: number;
+  business_desc?: string;
+}
+
+export interface SchemaData {
+  tables: ProcessedTable[];
+  relationships: TableRelationship[];
+  warnings: string[];
+  generated_at: string;
+}
+
+export interface ExtractionJob {
+  id: number;
+  output_mode: 'file' | 'session';
+  session_name?: string;
+  status: 'pending' | 'running' | 'completed' | 'failed';
+  rows?: number;
+  upload_session_id?: number;
+  file_path?: string;
+  message?: string;
+  created_at: string;
+  completed_at?: string;
+}
