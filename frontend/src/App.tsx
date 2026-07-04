@@ -9,6 +9,7 @@ import IndicatorPage from './pages/IndicatorPage';
 import OrgProfilePage from './pages/OrgProfilePage';
 import AgentChatPage from './pages/AgentChatPage';
 import ReportPage from './pages/ReportPage';
+import ProjectShowcasePage from './pages/ProjectShowcasePage';
 import { SessionProvider } from './hooks/useSession';
 
 const queryClient = new QueryClient();
@@ -71,6 +72,7 @@ export default function App() {
         <BrowserRouter>
           <SessionProvider>
             <Routes>
+              <Route path="/showcase" element={<ProjectShowcasePage />} />
               <Route element={<AppLayout />}>
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/upload" element={<DataUploadPage />} />

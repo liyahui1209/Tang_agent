@@ -54,12 +54,12 @@ export default function AppLayout() {
       <Layout>
         <Content
           style={{
-            padding: 28,
+            padding: 24,
             overflow: 'auto',
             background: '#f5f7fa',
           }}
         >
-          <div style={{ maxWidth: 1240, margin: '0 auto' }}>
+          <div style={{ maxWidth: 1680, margin: '0 auto', width: '100%' }}>
             <Outlet />
           </div>
         </Content>

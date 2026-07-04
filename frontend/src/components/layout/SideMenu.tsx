@@ -1,7 +1,7 @@
 import { Menu } from 'antd';
 import {
   DashboardOutlined, UploadOutlined, BarChartOutlined,
-  RobotOutlined, FileTextOutlined,
+  RobotOutlined, FileTextOutlined, ShareAltOutlined,
 } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -11,6 +11,7 @@ const menuItems = [
   { key: '/indicators', icon: <BarChartOutlined />, label: '指标测算' },
   { key: '/agent', icon: <RobotOutlined />, label: 'Agent 对话' },
   { key: '/reports', icon: <FileTextOutlined />, label: '考核报告' },
+  { key: '/showcase', icon: <ShareAltOutlined />, label: '项目展示' },
 ];
 
 export default function SideMenu() {

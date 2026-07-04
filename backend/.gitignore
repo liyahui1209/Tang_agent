@@ -1,3 +1,4 @@
 .env
 venv/
 sample_data/
+__pycache__/
