@@ -1,6 +1,34 @@
+# IDE / Agent 配置
 .claude/
 .agents/
 .opencode/
 .workbuddy/
-haibao/
-docs/
+
+# 目录：本地数据、海报产出物（体积大，不入库）
+# poster/ 目录源文件（HTML/JS/MD）追踪，产出物 PDF/PNG 忽略
+poster/*.pdf
+poster/*.png
+data/
+backend/uploads/
+backend/sample_data/
+backend/venv/
+frontend/node_modules/
+frontend/dist/
+frontend/tsc_out.txt
+
+# 数据库文件
+*.db
+*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 前端构建产物
+*.log
+.DS_Store
+
+# 环境变量
+.env
+.env.local

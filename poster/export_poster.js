@@ -1,10 +1,10 @@
 const path = require("path");
-const { chromium } = require("C:/Users/45908/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/.pnpm/playwright@1.61.0/node_modules/playwright");
+const { chromium } = require("playwright");
 
 const root = __dirname;
 const htmlPath = path.join(root, "tangce_agent_poster.html");
-const pngPath = path.join(root, "tangce_agent_poster_final.png");
-const pdfPath = path.join(root, "tangce_agent_poster_final.pdf");
+const pngPath = path.join(root, "tangce_agent_poster.png");
+const pdfPath = path.join(root, "tangce_agent_poster.pdf");
 
 (async () => {
   let browser;

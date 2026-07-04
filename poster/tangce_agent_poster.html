@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>糖策 Agent 海报</title>
+  <style>
+    @page {
+      size: 80cm 200cm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue-900: #0b2b52;
+      --blue-800: #123a6b;
+      --blue-700: #1e5a96;
+      --blue-100: #eaf3fb;
+      --green-600: #17a673;
+      --green-100: #ddf4eb;
+      --orange-500: #f59e0b;
+      --red-500: #d64545;
+      --ink: #1d2b3a;
+      --muted: #607287;
+      --line: #d9e3ec;
+      --soft: #f6f8fb;
+      --white: #fff;
+    }
+
+    body {
+      margin: 0;
+      background: #dfe7ef;
+      font-family: "Noto Sans SC", "Microsoft YaHei", "SimHei", sans-serif;
+      color: var(--ink);
+    }
+
+    .poster {
+      position: relative;
+      width: 800px;
+      height: 2000px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(217, 227, 236, 0.7) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(0deg, rgba(217, 227, 236, 0.7) 1px, transparent 1px) 0 0 / 40px 40px,
+        var(--soft);
+    }
+
+    .hero {
+      position: relative;
+      height: 452px;
+      padding: 54px 64px 0;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 78% 35%, rgba(23, 166, 115, 0.34), transparent 32%),
+        radial-gradient(circle at 92% 5%, rgba(111, 184, 234, 0.22), transparent 30%),
+        linear-gradient(145deg, #0b2b52 0%, #123a6b 58%, #0e3f62 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 430px;
+      height: 430px;
+      right: -90px;
+      top: -42px;
+    }
+
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      right: 38px;
+      top: 72px;
+    }
+
+    .title {
+      position: relative;
+      z-index: 3;
+      margin: 0;
+      font-size: 90px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 3;
+      margin-top: 22px;
+      font-size: 28px;
+      line-height: 1.28;
+      font-weight: 700;
+      color: #dceefa;
+    }
+
+    .slogan-main {
+      position: relative;
+      z-index: 3;
+      margin-top: 32px;
+      font-size: 30px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .positioning {
+      position: relative;
+      z-index: 3;
+      width: 360px;
+      margin-top: 21px;
+      font-size: 18px;
+      line-height: 1.72;
+      color: #bfd3e8;
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 40px;
+      top: 58px;
+      width: 285px;
+      height: 315px;
+      z-index: 2;
+    }
+
+    .hero-stat {
+      position: absolute;
+      width: 86px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.11);
+      border-radius: 8px;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 4;
+    }
+
+    .stat-a { right: 254px; top: 333px; color: #7ee0be; }
+    .stat-b { right: 153px; top: 361px; color: #ffffff; }
+    .stat-c { right: 52px; top: 333px; color: #f7c66b; }
+
+    .section {
+      position: relative;
+      margin: 0 60px;
+      z-index: 2;
+    }
+
+    .pain {
+      height: 145px;
+      margin-top: 28px;
+      padding: 25px 28px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--blue-800);
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .section-kicker {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .pain-grid {
+      position: absolute;
+      left: 205px;
+      right: 24px;
+      top: 27px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px 12px;
+    }
+
+    .pain-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 34px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--orange-500);
+      box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.13);
+      flex: 0 0 auto;
+    }
+
+    .dot.red {
+      background: var(--red-500);
+      box-shadow: 0 0 0 8px rgba(214, 69, 69, 0.12);
+    }
+
+    .modules-head {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+    }
+
+    .modules-head .section-kicker {
+      width: 320px;
+      text-align: right;
+      margin-top: 0;
+    }
+
+    .module-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .module-card {
+      position: relative;
+      min-height: 205px;
+      padding: 24px 22px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .module-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 7px;
+      background: var(--blue-700);
+    }
+
+    .module-card.green::before {
+      background: var(--green-600);
+    }
+
+    .icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--blue-100);
+      color: var(--blue-700);
+    }
+
+    .module-card.green .icon-wrap {
+      background: var(--green-100);
+      color: var(--green-600);
+    }
+
+    .module-title {
+      margin-top: 18px;
+      font-size: 23px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--blue-800);
+    }
+
+    .module-desc {
+      margin-top: 13px;
+      font-size: 15.5px;
+      line-height: 1.48;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .module-num {
+      position: absolute;
+      right: 20px;
+      bottom: 16px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #a9b8c8;
+    }
+
+    .flow {
+      margin-top: 28px;
+      height: 92px;
+      border-radius: 12px;
+      border: 1px solid #cddde9;
+      background: linear-gradient(90deg, rgba(234, 243, 251, 0.88), rgba(221, 244, 235, 0.82));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 0 28px;
+      color: var(--blue-800);
+    }
+
+    .flow-step {
+      position: relative;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      width: 36px;
+      height: 2px;
+      background: var(--green-600);
+      opacity: 0.55;
+    }
+
+    .flow-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: calc(50% - 5px);
+      width: 0;
+      height: 0;
+      border-left: 8px solid var(--green-600);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      opacity: 0.55;
+    }
+
+    .ai-zone {
+      margin-top: 30px;
+      height: 286px;
+      padding: 30px 36px;
+      border-radius: 14px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(0deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(145deg, var(--blue-800), var(--blue-900));
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .ai-zone::after {
+      content: "AI";
+      position: absolute;
+      right: 46px;
+      top: 28px;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 1px solid rgba(126, 224, 190, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(126, 224, 190, 0.88);
+      background: rgba(126, 224, 190, 0.08);
+    }
+
+    .ai-title {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .ai-sub {
+      margin-top: 12px;
+      width: 510px;
+      font-size: 16px;
+      color: #cfe2f5;
+      line-height: 1.5;
+    }
+
+    .ai-grid {
+      margin-top: 22px;
+      width: 570px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 28px;
+    }
+
+    .ai-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 13px;
+    }
+
+    .ai-mark {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: var(--green-600);
+      box-shadow: 0 0 0 7px rgba(23, 166, 115, 0.2);
+    }
+
+    .ai-name {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .ai-desc {
+      margin-top: 7px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #d8e8f5;
+    }
+
+    .value-head {
+      margin-top: 26px;
+    }
+
+    .value-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .value-card {
+      height: 88px;
+      padding: 15px 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .value-name {
+      font-size: 27px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--green-600);
+    }
+
+    .value-card.warn .value-name {
+      color: var(--orange-500);
+    }
+
+    .value-desc {
+      margin-top: 13px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .footer {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 142px;
+      padding: 30px 60px 0;
+      background: var(--blue-900);
+      border-top: 10px solid var(--green-600);
+      color: var(--white);
+    }
+
+    .scene {
+      font-size: 18px;
+      line-height: 1;
+      color: #c7d8e8;
+      font-weight: 800;
+    }
+
+    .scene span {
+      margin-left: 26px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .footer-slogan {
+      margin-top: 31px;
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .brand {
+      position: absolute;
+      right: 60px;
+      bottom: 42px;
+      font-size: 16px;
+      line-height: 1;
+      color: #7ea3c8;
+      font-weight: 800;
+    }
+
+    svg {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="糖策 Agent 糖尿病门特人头付费智能考核系统海报">
+    <section class="hero">
+      <h1 class="title">糖策 Agent</h1>
+      <div class="subtitle">糖尿病门特人头付费智能考核系统</div>
+      <div class="slogan-main">数字赋能医保考核<br />AI 守护基金安全</div>
+      <div class="positioning">面向医保经办与定点医疗机构，完成数据质控、指标测算、风险预警、机构画像与考核报告自动生成。</div>
+
+      <svg class="hero-visual" viewBox="0 0 285 315" role="img" aria-label="医保数据进入 AI 风险安全引擎的主视觉">
+        <defs>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#00172e" flood-opacity="0.22" />
+          </filter>
+        </defs>
+        <circle cx="150" cy="150" r="118" fill="rgba(255,255,255,0.08)" />
+        <circle cx="150" cy="150" r="88" fill="rgba(23,166,115,0.16)" stroke="rgba(255,255,255,0.3)" />
+        <circle cx="150" cy="150" r="56" fill="rgba(255,255,255,0.16)" stroke="#9edbc7" />
+        <g stroke="#cdefe4" stroke-width="2" opacity="0.62">
+          <line x1="26" y1="52" x2="150" y2="150" />
+          <line x1="45" y1="210" x2="150" y2="150" />
+          <line x1="238" y1="60" x2="150" y2="150" />
+          <line x1="258" y1="220" x2="150" y2="150" />
+          <line x1="140" y1="28" x2="150" y2="150" />
+        </g>
+        <g>
+          <circle cx="26" cy="52" r="13" fill="#6cb7ea" stroke="#fff" />
+          <circle cx="45" cy="210" r="13" fill="#17a673" stroke="#fff" />
+          <circle cx="238" cy="60" r="13" fill="#17a673" stroke="#fff" />
+          <circle cx="258" cy="220" r="13" fill="#f59e0b" stroke="#fff" />
+          <circle cx="140" cy="28" r="13" fill="#6cb7ea" stroke="#fff" />
+        </g>
+        <path d="M150 78 L209 103 L197 204 L150 247 L103 204 L91 103 Z" fill="#f3fffb" stroke="#a6e2cf" stroke-width="3" filter="url(#softShadow)" />
+        <text x="150" y="157" text-anchor="middle" font-size="54" font-weight="900" fill="#123a6b">AI</text>
+        <text x="150" y="191" text-anchor="middle" font-size="16" font-weight="800" fill="#17a673">RISK SAFE</text>
+      </svg>
+
+      <div class="hero-stat stat-a">综合得分</div>
+      <div class="hero-stat stat-b">质控</div>
+      <div class="hero-stat stat-c">预警</div>
+    </section>
+
+    <section class="section pain">
+      <h2 class="section-title">痛点直击</h2>
+      <div class="section-kicker">从人工考核到<br />智能闭环管理</div>
+      <div class="pain-grid">
+        <div class="pain-chip"><i class="dot"></i>人工核算低效易错</div>
+        <div class="pain-chip"><i class="dot"></i>指标繁杂口径不一</div>
+        <div class="pain-chip"><i class="dot red"></i>数据问题难以排查</div>
+        <div class="pain-chip"><i class="dot red"></i>基金风险事后发现</div>
+        <div class="pain-chip"><i class="dot"></i>考核报告撰写繁琐</div>
+      </div>
+    </section>
+
+    <section class="section modules">
+      <div class="modules-head">
+        <div>
+          <h2 class="section-title">六大核心模块</h2>
+          <div class="section-kicker">数据接入、质量校验、指标计算、结果展示、画像分析和报告输出一体化。</div>
+        </div>
+        <div class="section-kicker">统一规则、统一口径、统一输出</div>
+      </div>
+
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32"><path d="M7 18h18v8H7zM16 5v13M10 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="module-title">数据导入</div>
+          <div class="module-desc">多源数据统一接入<br />快速完成基础数据准备</div>
+          <div class="module-num">01</div>
+        </article>
+
+        <article class="module-card green">
+          <div class="icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 16l3.5 3.5L22 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="module-title">智能质控</div>
+          <div class="module-desc">自动识别缺失、异常<br />重复与逻辑冲突</div>
+          <div class="module-num">02</div>
+        </article>
+
+        <article class="module-card">
+          <div class="icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32"><rect x="8" y="5" width="16" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 12h8M12 17h8M12 22h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="module-title">指标测算</div>
+          <div class="module-desc">统一口径完成机构、人员<br />费用与质量指标计算</div>
+          <div class="module-num">03</div>
+        </article>
+
+        <article class="module-card">
+          <div class="icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32"><path d="M7 20a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 20l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="20" r="2" fill="currentColor"/></svg>
+          </div>
+          <div class="module-title">考核驾驶舱</div>
+          <div class="module-desc">集中展示进度、评分<br />趋势变化与风险分布</div>
+          <div class="module-num">04</div>
+        </article>
+
+        <article class="module-card green">
+          <div class="icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 27c1.5-6 16.5-6 18 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="module-title">机构画像</div>
+          <div class="module-desc">形成服务能力、费用结构<br />控费表现与管理特征</div>
+          <div class="module-num">05</div>
+        </article>
+
+        <article class="module-card">
+          <div class="icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32"><path d="M9 5h12l4 4v18H9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 5v5h5M13 16h8M13 21h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="module-title">报告自动生成</div>
+          <div class="module-desc">自动输出考核分析报告<br />支持解读与管理建议</div>
+          <div class="module-num">06</div>
+        </article>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">数据导入</div>
+        <div class="flow-step">智能质控</div>
+        <div class="flow-step">指标测算</div>
+        <div class="flow-step">风险预警</div>
+        <div class="flow-step">报告输出</div>
+      </div>
+    </section>
+
+    <section class="section ai-zone">
+      <h2 class="ai-title">AI 核心优势</h2>
+      <div class="ai-sub">让业务人员用自然语言完成查询、解读与报告生成，同时保留无大模型环境下的核心能力。</div>
+      <div class="ai-grid">
+        <div class="ai-item">
+          <i class="ai-mark"></i>
+          <div><div class="ai-name">自然语言问答</div><div class="ai-desc">查询指标、机构、费用、异常与风险线索</div></div>
+        </div>
+        <div class="ai-item">
+          <i class="ai-mark"></i>
+          <div><div class="ai-name">智能解读数据</div><div class="ai-desc">提炼关键变化、异常原因与管理关注点</div></div>
+        </div>
+        <div class="ai-item">
+          <i class="ai-mark"></i>
+          <div><div class="ai-name">一键生成报告</div><div class="ai-desc">从考核结果到分析报告，减少整理成本</div></div>
+        </div>
+        <div class="ai-item">
+          <i class="ai-mark"></i>
+          <div><div class="ai-name">兼容降级机制</div><div class="ai-desc">无大模型环境仍可完成测算与模板报告</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section value-head">
+      <h2 class="section-title">系统价值</h2>
+      <div class="value-grid">
+        <div class="value-card"><div class="value-name">提速</div><div class="value-desc">缩短考核周期</div></div>
+        <div class="value-card"><div class="value-name">统一</div><div class="value-desc">固化评分口径</div></div>
+        <div class="value-card warn"><div class="value-name">预警</div><div class="value-desc">前置基金风险</div></div>
+        <div class="value-card"><div class="value-name">决策</div><div class="value-desc">数据驱动管理</div></div>
+        <div class="value-card"><div class="value-name">易用</div><div class="value-desc">降低使用门槛</div></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="scene">适用场景<span>医保协议年度考核  |  糖尿病门特人头付费管理  |  定点机构绩效评价  |  基金风险监测</span></div>
+      <div class="footer-slogan">数字赋能医保考核，AI 守护基金安全</div>
+      <div class="brand">TANGCE AGENT</div>
+    </footer>
+  </main>
+</body>
+</html>
